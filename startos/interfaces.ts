@@ -14,6 +14,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   // Bridge-only: Nextcloud proxies browsers to it on its own origin.
   await sdk.MultiHost.of(effects, signalingHostId).bindPort(signalingPort, {
     protocol: null,
+    transport: 'tcp',
     preferredExternalPort: signalingPort,
     addSsl: null,
     secure: { ssl: false },

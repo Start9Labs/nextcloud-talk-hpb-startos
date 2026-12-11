@@ -179,11 +179,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
             },
             ready: {
               display: i18n('Signaling Server'),
-              fn: () =>
+              fn: (signal) =>
                 sdk.healthCheck.checkWebUrl(
                   effects,
                   `http://127.0.0.1:${signalingPort}/api/v1/welcome`,
                   {
+                    signal,
                     successMessage: i18n('The signaling server is ready'),
                     errorMessage: i18n('The signaling server is not ready'),
                   },

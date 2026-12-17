@@ -67,7 +67,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
         // Talk identifies the backend by the request's Nextcloud origin.
         const urls = [
           ...https.format(),
-          ...iface.addressInfo.bridge.format(),
+          ...iface.addressInfo.bridge
+            .filter({ exclude: { kind: 'link-local' } })
+            .format(),
         ].map((url) => url.replace(/\/+$/, ''))
         return {
           backendUrls: [...new Set(urls)].sort(),

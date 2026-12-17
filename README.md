@@ -63,7 +63,7 @@ All configuration is generated; nothing is meant to be edited by hand.
 
 - **`main/store.json`** — the three secrets, each generated on the first init that finds it missing and kept for the life of the install.
 - **`public/turn-secret`, `public/signaling-secret`** — rewritten from `store.json` on every init.
-- **`/config/server.conf`** (signaling) — rewritten on every start. Its `[nextcloud]` `urls` lists every HTTPS address of Nextcloud's Web UI interface except Tor. Session keys are random per start, so a restart ends signaling sessions and clients reconnect.
+- **`/config/server.conf`** (signaling) — rewritten on every start. Its `[nextcloud]` `urls` lists every HTTPS address of Nextcloud's Web UI interface except Tor, plus its bridge addresses (`startos.internal` and the bridge IP, `http` and `https`), because Talk names the backend by the address a request reached Nextcloud on and other services on the server use the bridge. Session keys are random per start, so a restart ends signaling sessions and clients reconnect.
 - **`/etc/turnserver.conf`** (coturn) — rewritten on every start. `relay-ip` and the only `allowed-peer-ip` are the container's address and every other peer is denied, with `no-tcp-relay`. The realm is the TURN Relay interface's public domain, or `nextcloud-talk-hpb` without one.
 - **`/etc/nats.conf`** (nats) — fixed: loopback only, a 10-second write deadline and an 8 MB payload limit.
 
@@ -87,7 +87,7 @@ For calls beyond the local network, the TURN Relay interface needs a public doma
 
 ## Installation and First-Run Flow
 
-Install starts the services with nothing to configure here. Signaling waits until Nextcloud is installed with an HTTPS address. In Nextcloud, run **Configure** and set **Talk Calls** to **High-performance backend**; Nextcloud then points Talk at this package.
+Install starts the services with nothing to configure here. Signaling waits for a client-facing HTTPS address on Nextcloud's Web UI. Bridge and Tor addresses do not satisfy that requirement. In Nextcloud, run **Configure** and set **Talk Calls** to **High-performance backend**; Nextcloud then points Talk at this package.
 
 ## Actions
 

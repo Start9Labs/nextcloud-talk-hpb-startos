@@ -49,8 +49,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
     .const()
 
-  // Every HTTPS address of Nextcloud's web UI except Tor: the signaling server
-  // authenticates each browser by calling back the address it loaded Talk from.
   const nextcloud = await sdk.host
     .get(
       effects,
@@ -61,15 +59,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
           Object.values(host.bindings)
             .flatMap((b) => Object.values(b.interfaces))
             .find((i) => i.id === 'ui')
-        if (!iface) return { urls: [], mdns: [] }
+        if (!iface) return { backendUrls: [], hasClientHttps: false, mdns: [] }
         const https = iface.addressInfo.nonLocal.filter({
           exclude: { kind: 'plugin' },
           predicate: (h) => h.ssl,
         })
+        // Talk identifies the backend by the request's Nextcloud origin.
+        const urls = [
+          ...https.format(),
+          ...iface.addressInfo.bridge.format(),
+        ].map((url) => url.replace(/\/+$/, ''))
         return {
-          urls: [
-            ...new Set(https.format().map((u) => u.replace(/\/+$/, ''))),
-          ].sort(),
+          backendUrls: [...new Set(urls)].sort(),
+          hasClientHttps: https.hostnames.length > 0,
           mdns: [
             ...new Set(
               https.filter({ kind: 'mdns' }).hostnames.map((h) => h.hostname),
@@ -121,7 +123,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   await signalingSub.writeFile(
     signalingConfPath,
     renderSignalingConf({
-      backendUrls: nextcloud.urls,
+      backendUrls: nextcloud.backendUrls,
       signalingSecret: store.signalingSecret,
       internalSecret: store.internalSecret,
     }),
@@ -167,7 +169,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       requires: [],
     })
     .addDaemon('signaling', () =>
-      nextcloud.urls.length
+      nextcloud.hasClientHttps
         ? {
             subcontainer: signalingSub,
             exec: {
@@ -195,7 +197,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         : null,
     )
     .addHealthCheck('nextcloud', () =>
-      nextcloud.urls.length
+      nextcloud.hasClientHttps
         ? null
         : {
             ready: {

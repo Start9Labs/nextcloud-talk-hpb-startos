@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2.2.0:4',
+  version: '2.2.0:5',
   releaseNotes: {
     en_US:
-      'Nextcloud Talk HPB stops without waiting for a running health check to finish.',
+      'Talk messages posted by other services on this server reach open conversations straight away.',
     es_ES:
-      'Nextcloud Talk HPB se detiene sin esperar a que termine una comprobación de estado en curso.',
+      'Los mensajes de Talk publicados por otros servicios de este servidor llegan al instante a las conversaciones abiertas.',
     de_DE:
-      'Nextcloud Talk HPB wird beendet, ohne auf den Abschluss einer laufenden Statusprüfung zu warten.',
+      'Talk-Nachrichten, die andere Dienste auf diesem Server senden, erscheinen sofort in offenen Unterhaltungen.',
     pl_PL:
-      'Nextcloud Talk HPB zatrzymuje się bez czekania na zakończenie trwającego sprawdzania stanu.',
+      'Wiadomości Talk wysyłane przez inne usługi na tym serwerze od razu trafiają do otwartych rozmów.',
     fr_FR:
-      'Nextcloud Talk HPB s’arrête sans attendre la fin d’une vérification d’état en cours.',
+      "Les messages Talk publiés par d'autres services de ce serveur arrivent immédiatement dans les conversations ouvertes.",
   },
   migrations: {
     up: async ({ effects }) => {},

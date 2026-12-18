@@ -1,4 +1,4 @@
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 RUN apk add --no-cache janus-gateway \
  && find /usr/lib/janus/plugins -name '*.so*' ! -name 'libjanus_videoroom.so*' -delete \

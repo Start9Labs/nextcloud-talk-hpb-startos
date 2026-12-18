@@ -14,7 +14,7 @@ export const manifest = setupManifest({
   volumes: ['main', 'public'],
   images: {
     signaling: {
-      source: { dockerTag: 'strukturag/nextcloud-spreed-signaling:2.2.0' },
+      source: { dockerTag: 'strukturag/nextcloud-spreed-signaling:2.2.1' },
       arch: ['x86_64', 'aarch64'],
     },
     janus: {
@@ -22,7 +22,7 @@ export const manifest = setupManifest({
       arch: ['x86_64', 'aarch64'],
     },
     nats: {
-      source: { dockerTag: 'nats:2.15.3-alpine' },
+      source: { dockerTag: 'nats:2.15.4-alpine' },
       arch: ['x86_64', 'aarch64'],
     },
     coturn: {

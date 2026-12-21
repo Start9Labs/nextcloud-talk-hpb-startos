@@ -6,6 +6,7 @@ import {
   natsConf,
   natsConfPath,
   natsPort,
+  nextcloudCliUrl,
   nextcloudHostId,
   nextcloudId,
   renderSignalingConf,
@@ -125,7 +126,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   await signalingSub.writeFile(
     signalingConfPath,
     renderSignalingConf({
-      backendUrls: nextcloud.backendUrls,
+      backendUrls: [...nextcloud.backendUrls, nextcloudCliUrl],
       signalingSecret: store.signalingSecret,
       internalSecret: store.internalSecret,
     }),

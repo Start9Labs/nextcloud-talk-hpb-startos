@@ -15,6 +15,8 @@ export const natsPort = 4222
 
 export const nextcloudId = 'nextcloud'
 export const nextcloudHostId = 'main'
+// Talk names the backend by Nextcloud's default `overwrite.cli.url` when it notifies from cron or `occ`.
+export const nextcloudCliUrl = 'http://localhost'
 
 export const maxStreamBitrate = 1048576
 export const maxScreenBitrate = 2097152
